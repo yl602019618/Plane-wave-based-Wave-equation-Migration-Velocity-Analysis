@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+.DS_Store
+
+# Large generated binaries — regenerate with scripts/generate_data.py
+out/cpg/*.bin
+
+# Keep the figures and report as committed artifacts
+!out/figures/
+!out/nzc_report.txt
