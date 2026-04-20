@@ -46,8 +46,9 @@ def run_one(args):
         alpha = float(np.sum(diff*ref)/denom) if denom > 0 else 1.0
     else:
         alpha = 1.0
-    aligned = (alpha * diff).astype('<f4')
-    aligned.tofile(OUT/f"cpg_{ip+1}.bin")
+    aligned = (alpha * diff).astype('<f4')   # shape (nt, ng)
+    # Write Fortran column-major (nt fastest, matches pwmva_package seis(nt,ng))
+    np.ascontiguousarray(aligned.T).tofile(OUT/f"cpg_{ip+1}.bin")
     return ip, alpha
 
 
@@ -82,7 +83,7 @@ def main():
     lines = []
     nzcs = []
     for ip in range(len(ps)):
-        mine = np.fromfile(OUT/f"cpg_{ip+1}.bin", dtype='<f4').reshape((NT, NG))
+        mine = np.fromfile(OUT/f"cpg_{ip+1}.bin", dtype='<f4').reshape((NG, NT)).T
         ref  = np.fromfile(REF_DIR/f"cpg_{ip+1}.bin", dtype='<f4').reshape((NG, NT)).T
         z = nzc(mine.ravel(), ref.ravel())
         nzcs.append(z)

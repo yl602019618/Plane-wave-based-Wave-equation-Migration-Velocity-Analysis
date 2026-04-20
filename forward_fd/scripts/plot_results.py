@@ -64,9 +64,12 @@ if not REF_DIR.exists() or not OUT_CPG.exists():
 
 # Compute NZC
 nzcs, l2s = [], []
+def rd_cpg(p):
+    return np.fromfile(p, dtype='<f4').reshape((NG, NT)).T   # Fortran col-major → (NT, NG)
+
 for ip in range(1, 42):
-    mine = rd(OUT_CPG/f"cpg_{ip}.bin", (NT, NG))
-    ref  = rd(REF_DIR/f"cpg_{ip}.bin", (NG, NT)).T
+    mine = rd_cpg(OUT_CPG/f"cpg_{ip}.bin")
+    ref  = rd_cpg(REF_DIR/f"cpg_{ip}.bin")
     nzcs.append(nzc(mine.ravel(), ref.ravel()))
     l2s.append(np.linalg.norm(mine-ref)/max(np.linalg.norm(ref), 1e-30))
 nzcs = np.array(nzcs); l2s = np.array(l2s); ips = np.arange(1, 42)
@@ -85,8 +88,8 @@ plt.tight_layout(); plt.savefig(FIG/"03_nzc_bars.png", dpi=120); plt.close()
 pick = [1, 11, 21, 31, 41]
 fig, axs = plt.subplots(3, len(pick), figsize=(3.4*len(pick), 9), sharey=True)
 for j, ip in enumerate(pick):
-    mine = rd(OUT_CPG/f"cpg_{ip}.bin", (NT, NG))
-    ref  = rd(REF_DIR/f"cpg_{ip}.bin", (NG, NT)).T
+    mine = rd_cpg(OUT_CPG/f"cpg_{ip}.bin")
+    ref  = rd_cpg(REF_DIR/f"cpg_{ip}.bin")
     diff = mine - ref
     vm = max(np.abs(ref).max(), 1e-30) * 0.2
     ext = [0, NG*DREC, NT*DT, 0]
@@ -101,8 +104,8 @@ for r, lab in enumerate(["reference", "mine (FS-diff)", "residual"]):
 plt.tight_layout(); plt.savefig(FIG/"04_gather_compare.png", dpi=120); plt.close()
 
 # 05 pilot center trace overlay
-mine = rd(OUT_CPG/"cpg_21.bin", (NT, NG))
-ref  = rd(REF_DIR/"cpg_21.bin", (NG, NT)).T
+mine = rd_cpg(OUT_CPG/"cpg_21.bin")
+ref  = rd_cpg(REF_DIR/"cpg_21.bin")
 tr = NG // 2
 tt = np.arange(NT) * DT
 fig, ax = plt.subplots(figsize=(11, 4))
