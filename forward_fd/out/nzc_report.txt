@@ -1,0 +1,42 @@
+# Python FD FS-diff | 41 shots | mean NZC = 0.9247
+ip= 1  alpha=+0.1738  NZC=+0.7871
+ip= 2  alpha=+0.2191  NZC=+0.8496
+ip= 3  alpha=+0.2553  NZC=+0.8927
+ip= 4  alpha=+0.2695  NZC=+0.9179
+ip= 5  alpha=+0.2597  NZC=+0.9245
+ip= 6  alpha=+0.2559  NZC=+0.9371
+ip= 7  alpha=+0.2546  NZC=+0.9427
+ip= 8  alpha=+0.2543  NZC=+0.9437
+ip= 9  alpha=+0.2542  NZC=+0.9456
+ip=10  alpha=+0.2543  NZC=+0.9472
+ip=11  alpha=+0.2547  NZC=+0.9486
+ip=12  alpha=+0.2550  NZC=+0.9487
+ip=13  alpha=+0.2558  NZC=+0.9488
+ip=14  alpha=+0.2563  NZC=+0.9476
+ip=15  alpha=+0.2570  NZC=+0.9457
+ip=16  alpha=+0.2584  NZC=+0.9426
+ip=17  alpha=+0.2595  NZC=+0.9382
+ip=18  alpha=+0.2602  NZC=+0.9322
+ip=19  alpha=+0.2606  NZC=+0.9276
+ip=20  alpha=+0.2606  NZC=+0.9256
+ip=21  alpha=+0.2608  NZC=+0.9253
+ip=22  alpha=+0.2606  NZC=+0.9256
+ip=23  alpha=+0.2606  NZC=+0.9276
+ip=24  alpha=+0.2602  NZC=+0.9322
+ip=25  alpha=+0.2595  NZC=+0.9382
+ip=26  alpha=+0.2584  NZC=+0.9426
+ip=27  alpha=+0.2570  NZC=+0.9457
+ip=28  alpha=+0.2563  NZC=+0.9476
+ip=29  alpha=+0.2558  NZC=+0.9488
+ip=30  alpha=+0.2550  NZC=+0.9487
+ip=31  alpha=+0.2547  NZC=+0.9487
+ip=32  alpha=+0.2543  NZC=+0.9472
+ip=33  alpha=+0.2542  NZC=+0.9456
+ip=34  alpha=+0.2543  NZC=+0.9437
+ip=35  alpha=+0.2546  NZC=+0.9427
+ip=36  alpha=+0.2559  NZC=+0.9371
+ip=37  alpha=+0.2597  NZC=+0.9245
+ip=38  alpha=+0.2695  NZC=+0.9179
+ip=39  alpha=+0.2553  NZC=+0.8927
+ip=40  alpha=+0.2191  NZC=+0.8496
+ip=41  alpha=+0.1738  NZC=+0.7871

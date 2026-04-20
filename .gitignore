@@ -1,5 +1,8 @@
 __pycache__/
 *.pyc
-out/
-figs/
+/out/
+/figs/
 *.log
+# forward_fd/out: only ignore large CPGs; keep figures + report
+forward_fd/out/cpg/
+
